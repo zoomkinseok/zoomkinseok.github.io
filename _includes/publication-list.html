@@ -20,9 +20,16 @@
         <span class="venue-name">{% if venue.label %}{{ venue.label | escape }}{% else %}{{ venue_name | escape }}{% endif %}</span>
         <span class="venue-year">{{ venue_year | escape }}</span>
       </span>
+      {% if publication.thumbnail_video %}
+      {% comment %} Muted looping clip; the script below plays it only while on screen and never under reduced motion, so the poster shows otherwise. {% endcomment %}
+      <a class="publication-thumbnail" href="{{ publication.thumbnail_video | relative_url }}" data-figure-video="{{ publication.thumbnail_video | relative_url }}" data-figure-poster="{{ publication.thumbnail_poster | relative_url }}" data-figure-title="{{ publication.title | escape }}" data-figure-paper="{{ publication.paperurl }}" aria-label="Enlarge video: {{ publication.title | escape }}">
+        <video class="publication-video" muted loop playsinline preload="none" poster="{{ publication.thumbnail_poster | relative_url }}" width="{{ publication.thumbnail_video_width }}" height="{{ publication.thumbnail_video_height }}" aria-label="{{ publication.thumbnail_video_alt | escape }}"><source src="{{ publication.thumbnail_video | relative_url }}" type="video/mp4"></video>
+      </a>
+      {% else %}
       <a class="publication-thumbnail" href="{{ publication.thumbnail | relative_url }}" data-figure-title="{{ publication.title | escape }}" data-figure-paper="{{ publication.paperurl }}" aria-label="Enlarge figure: {{ publication.title | escape }}">
         <img src="{{ publication.thumbnail | relative_url }}" alt="{{ publication.thumbnail_alt | escape }}" width="{{ publication.thumbnail_width }}" height="{{ publication.thumbnail_height }}" loading="lazy" decoding="async">
       </a>
+      {% endif %}
     </div>
     <div class="publication-details">
       <h4><a href="{{ publication.paperurl }}">{{ publication.title | escape }}</a></h4>
@@ -45,6 +52,7 @@
 <dialog class="figure-viewer" aria-label="Enlarged figure">
   <button class="figure-viewer-close" type="button" aria-label="Close">&times;</button>
   <img class="figure-viewer-image" src="" alt="">
+  <video class="figure-viewer-video" controls muted loop playsinline hidden></video>
   <p class="figure-viewer-caption"><span class="figure-viewer-title"></span> <a class="figure-viewer-paper" href="#">PDF</a></p>
 </dialog>
 <script>
@@ -53,22 +61,54 @@
     var viewer = document.querySelector('.figure-viewer');
     if (!viewer || typeof viewer.showModal !== 'function') return;
     var image = viewer.querySelector('.figure-viewer-image');
+    var video = viewer.querySelector('.figure-viewer-video');
     var title = viewer.querySelector('.figure-viewer-title');
     var paper = viewer.querySelector('.figure-viewer-paper');
     document.querySelectorAll('.publication-thumbnail').forEach(function (link) {
       link.addEventListener('click', function (event) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
         event.preventDefault();
-        var thumb = link.querySelector('img');
-        image.src = link.href;
-        image.alt = thumb ? thumb.alt : '';
+        var clip = link.dataset.figureVideo;
+        image.hidden = !!clip;
+        video.hidden = !clip;
+        if (clip) {
+          var thumbVideo = link.querySelector('video');
+          video.poster = link.dataset.figurePoster || '';
+          video.src = clip;
+          video.setAttribute('aria-label', thumbVideo ? thumbVideo.getAttribute('aria-label') || '' : '');
+        } else {
+          var thumb = link.querySelector('img');
+          image.src = link.href;
+          image.alt = thumb ? thumb.alt : '';
+        }
         title.textContent = link.dataset.figureTitle;
         paper.href = link.dataset.figurePaper;
         viewer.showModal();
+        if (clip) { video.muted = true; var started = video.play(); if (started && started.catch) started.catch(function () {}); }
       });
     });
+    // Stop and unload the enlarged clip whenever the viewer closes (button, Esc or backdrop).
+    viewer.addEventListener('close', function () { video.pause(); video.removeAttribute('src'); video.load(); });
     viewer.querySelector('.figure-viewer-close').addEventListener('click', function () { viewer.close(); });
     // Clicking the dimmed backdrop (outside the figure box) closes the viewer.
     viewer.addEventListener('click', function (event) { if (event.target === viewer) viewer.close(); });
+  })();
+
+  // Video thumbnails play only while visible, and stay on their poster under reduced motion.
+  (function () {
+    var clips = document.querySelectorAll('.publication-video');
+    if (!clips.length) return;
+    var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    function play(clip) {
+      if (reduce && reduce.matches) return;
+      clip.muted = true;
+      var started = clip.play();
+      if (started && started.catch) started.catch(function () {});
+    }
+    if (!('IntersectionObserver' in window)) { clips.forEach(play); return; }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) play(entry.target); else entry.target.pause(); });
+    }, { rootMargin: '150px 0px' });
+    clips.forEach(function (clip) { observer.observe(clip); });
   })();
 </script>
