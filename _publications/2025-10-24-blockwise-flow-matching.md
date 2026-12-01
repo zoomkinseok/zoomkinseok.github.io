@@ -25,10 +25,11 @@ thumbnail_height: 675
 thumbnail_source: "https://arxiv.org/pdf/2510.21167"
 thumbnail_page: 2
 code_url: "https://github.com/mlvlab/Blockwise-Flow-Matching"
+project_url: "https://dogyunpark.github.io/bfm/"
 ---
 
 Dogyun Park, Taehoon Lee, **Minseok Joo**, Hyunwoo J. Kim
 
 NeurIPS 2025.
 
-[Paper](https://proceedings.neurips.cc/paper_files/paper/2025/hash/7a67d9390e62237fb90986c48d12ff79-Abstract-Conference.html) · [PDF](https://arxiv.org/pdf/2510.21167) · [Code](https://github.com/mlvlab/Blockwise-Flow-Matching)
+[Paper](https://proceedings.neurips.cc/paper_files/paper/2025/hash/7a67d9390e62237fb90986c48d12ff79-Abstract-Conference.html) · [PDF](https://arxiv.org/pdf/2510.21167) · [Code](https://github.com/mlvlab/Blockwise-Flow-Matching) · [Project](https://dogyunpark.github.io/bfm/)
