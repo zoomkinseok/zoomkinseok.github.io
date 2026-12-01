@@ -27,6 +27,12 @@ thumbnail_height: 2109
 thumbnail_source: "https://openaccess.thecvf.com/content/ICCV2023/papers/Kim_Semantic-Aware_Implicit_Template_Learning_via_Part_Deformation_Consistency_ICCV_2023_paper.pdf"
 thumbnail_page: 1
 code_url: "https://github.com/mlvlab/PDC"
+thumbnail_video: "/images/publications/pdc-transfer.mp4"
+thumbnail_poster: "/images/publications/pdc-transfer-poster.webp"
+thumbnail_video_width: 900
+thumbnail_video_height: 434
+thumbnail_video_alt: "Keypoint, part label and texture transfer from a source shape to target shapes, compared with DIT and DIF."
+thumbnail_video_source: "https://github.com/mlvlab/PDC (README: keypoint, part label and texture transfer GIFs)"
 ---
 
 Sihyeon Kim, **Minseok Joo**, Jaewon Lee, Juyeon Ko, Juhan Cha, Hyunwoo J. Kim

@@ -26,6 +26,12 @@ thumbnail_source: "https://arxiv.org/pdf/2510.21167"
 thumbnail_page: 2
 code_url: "https://github.com/mlvlab/Blockwise-Flow-Matching"
 project_url: "https://dogyunpark.github.io/bfm/"
+thumbnail_video: "/images/publications/bfm-inference.mp4"
+thumbnail_poster: "/images/publications/bfm-inference-poster.webp"
+thumbnail_video_width: 1600
+thumbnail_video_height: 1062
+thumbnail_video_alt: "Figure 1 of the paper above an animation comparing inference: vanilla flow matching runs one large network slowly, while blockwise flow matching switches between five small networks and finishes faster."
+thumbnail_video_source: "Paper Figure 1 + https://dogyunpark.github.io/bfm/ (Conceptual Comparison: Inference Dynamics, recorded frame by frame)"
 ---
 
 Dogyun Park, Taehoon Lee, **Minseok Joo**, Hyunwoo J. Kim
