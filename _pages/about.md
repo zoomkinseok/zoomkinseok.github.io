@@ -18,6 +18,7 @@ redirect_from:
 
 <section id="news" class="news" aria-labelledby="news-heading">
   <h2 id="news-heading">News</h2>
+  <p class="news-callout"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i><span>Attending <strong>NeurIPS 2026</strong> in Sydney (Dec&nbsp;6&ndash;12) to present <a href="https://mlv.kaist.ac.kr/CovRAG/">CovRAG</a>. Happy to chat!</span></p>
   {% assign news_visible = 6 %}
   <ul class="news-list">
     {% for item in site.data.news limit: news_visible %}
