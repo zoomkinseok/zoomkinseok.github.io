@@ -2,6 +2,8 @@
 # Keep each item to one short line. Text may contain HTML links.
 # The first `news_visible` items (set in _pages/about.md) are shown; the rest are folded under "Show older news".
 # Reviewer items use the month each conference's official review period started.
+- date: 2026-12-17
+  text: '<a href="https://arxiv.org/abs/2609.38024">RASO</a> and <a href="https://mlvlab.github.io/RLSplat/">RLSplat</a> accepted to <strong>ICLR 2027</strong>.'
 - date: 2026-10-20
   text: 'New preprint: <a href="https://arxiv.org/abs/2610.27712">RLSplat</a> is on arXiv.'
 - date: 2026-10-01
