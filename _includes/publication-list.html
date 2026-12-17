@@ -6,8 +6,8 @@
 {% assign selected_publications = all_publications | where: "selected", true %}
 {% if include.selected_view and selected_publications.size > 0 %}
 <div class="publication-view-toggle" role="group" aria-label="Publication list" hidden>
-  <button type="button" data-pub-view="selected" aria-pressed="true" aria-controls="selected-publications">Selected<span class="count">{{ selected_publications.size }}</span></button>
-  <button type="button" data-pub-view="all" aria-pressed="false" aria-controls="all-publications">All<span class="count">{{ all_publications.size }}</span></button>
+  <button type="button" data-pub-view="selected" aria-pressed="true" aria-controls="selected-publications">Selected</button>
+  <button type="button" data-pub-view="all" aria-pressed="false" aria-controls="all-publications">All</button>
 </div>
 <div class="publication-view" id="selected-publications" data-pub-panel="selected" hidden>
 <ol class="publication-list" aria-label="Selected publications, newest first">
