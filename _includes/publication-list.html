@@ -1,4 +1,24 @@
 {% assign all_publications = site.publications | sort: 'date' | reverse %}
+{% comment %}
+  With include.selected_view (home page), papers marked `selected: true` are shown first and a
+  Selected / All switch appears. The full list stays in the page, so without JS it is what shows.
+{% endcomment %}
+{% assign selected_publications = all_publications | where: "selected", true %}
+{% if include.selected_view and selected_publications.size > 0 %}
+<div class="publication-view-toggle" role="group" aria-label="Publication list" hidden>
+  <button type="button" data-pub-view="selected" aria-pressed="true" aria-controls="selected-publications">Selected<span class="count">{{ selected_publications.size }}</span></button>
+  <button type="button" data-pub-view="all" aria-pressed="false" aria-controls="all-publications">All<span class="count">{{ all_publications.size }}</span></button>
+</div>
+<div class="publication-view" id="selected-publications" data-pub-panel="selected" hidden>
+<ol class="publication-list" aria-label="Selected publications, newest first">
+  {% for publication in selected_publications %}
+  {% include publication-card.html %}
+  {% endfor %}
+</ol>
+<a class="publication-view-more" href="#all-publications" data-pub-view="all">View all {{ all_publications.size }} publications</a>
+</div>
+{% endif %}
+<div class="publication-view" id="all-publications" data-pub-panel="all">
 {% comment %} Groups follow the CV: category key (front matter) : heading. {% endcomment %}
 {% assign publication_groups = "conferences:Conference Papers,journals:Journal Articles,preprints:Preprints" | split: "," %}
 {% for publication_group in publication_groups %}
@@ -9,45 +29,44 @@
 <h3 class="publication-group-title" id="{{ group_key }}">{{ group_title }}</h3>
 <ol class="publication-list" aria-label="{{ group_title }}, newest first">
   {% for publication in publications %}
-  {% assign venue_parts = publication.venue_label | split: ' · ' %}
-  {% assign venue_name = venue_parts | first %}
-  {% assign venue_year = venue_parts | last %}
-  {% assign venue_key = venue_name | split: ' ' | first | downcase %}
-  {% assign venue = site.data.venues[venue_key] %}
-  <li class="publication">
-    <div class="publication-figure">
-      <span class="venue-ribbon{% if publication.category == 'preprints' or venue.preprint %} venue-ribbon-preprint{% endif %}"{% if venue.color %} style="--venue-color: {{ venue.color }}"{% endif %}>
-        <span class="venue-name">{% if venue.label %}{{ venue.label | escape }}{% else %}{{ venue_name | escape }}{% endif %}</span>
-        <span class="venue-year">{{ venue_year | escape }}</span>
-      </span>
-      {% if publication.thumbnail_video %}
-      {% comment %} Muted looping clip; the script below plays it only while on screen and never under reduced motion, so the poster shows otherwise. {% endcomment %}
-      <a class="publication-thumbnail" href="{{ publication.thumbnail_video | relative_url }}" data-figure-video="{{ publication.thumbnail_video | relative_url }}" data-figure-poster="{{ publication.thumbnail_poster | relative_url }}" data-figure-title="{{ publication.title | escape }}" data-figure-paper="{{ publication.paperurl }}" aria-label="Enlarge video: {{ publication.title | escape }}">
-        <video class="publication-video" muted loop playsinline preload="none" poster="{{ publication.thumbnail_poster | relative_url }}" width="{{ publication.thumbnail_video_width }}" height="{{ publication.thumbnail_video_height }}" aria-label="{{ publication.thumbnail_video_alt | escape }}"><source src="{{ publication.thumbnail_video | relative_url }}" type="video/mp4"></video>
-      </a>
-      {% else %}
-      <a class="publication-thumbnail" href="{{ publication.thumbnail | relative_url }}" data-figure-title="{{ publication.title | escape }}" data-figure-paper="{{ publication.paperurl }}" aria-label="Enlarge figure: {{ publication.title | escape }}">
-        <img src="{{ publication.thumbnail | relative_url }}" alt="{{ publication.thumbnail_alt | escape }}" width="{{ publication.thumbnail_width }}" height="{{ publication.thumbnail_height }}" loading="lazy" decoding="async">
-      </a>
-      {% endif %}
-    </div>
-    <div class="publication-details">
-      <h4><a href="{{ publication.paperurl }}">{{ publication.title | escape }}</a></h4>
-      <p class="publication-authors">{% for author in publication.authors %}{% if author == site.author.name %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% if publication.equal_contributors contains author %}<sup>*</sup>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-      <p class="publication-venue">{% if venue.journal %}<strong class="venue-acronym" style="color: {{ venue.color }}">{{ venue.full | escape }}</strong>, {{ venue_year | escape }}{% elsif venue.preprint %}{{ venue.full | escape }}{% if publication.paperurl contains 'arxiv.org' %} arXiv:{{ publication.paperurl | split: '/' | last }}{% endif %}, {{ venue_year | escape }}{% elsif venue.full %}{{ venue.full | escape }} (<strong class="venue-acronym" style="color: {{ venue.color }}">{{ venue.label | escape }}</strong>), {{ venue_year | escape }}{% else %}{{ publication.venue_label | escape }}{% endif %}</p>
-      {% if publication.topics %}<ul class="publication-topics" aria-label="Research areas">{% for topic in publication.topics %}<li>{{ topic | escape }}</li>{% endfor %}</ul>{% endif %}
-      <div class="publication-links">
-        <a class="link-button" href="{{ publication.paperurl }}" aria-label="PDF: {{ publication.title | escape }}"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>PDF</a>
-        {% if publication.code_url %}<a class="link-button" href="{{ publication.code_url }}" aria-label="Code: {{ publication.title | escape }}"><i class="fa-brands fa-github" aria-hidden="true"></i>Code</a>{% endif %}
-        {% if publication.project_url %}<a class="link-button" href="{{ publication.project_url }}" aria-label="Project: {{ publication.title | escape }}"><i class="fa-solid fa-globe" aria-hidden="true"></i>Project</a>{% endif %}
-        {% if publication.equal_contributors %}<span class="contribution-note">* Equal contribution</span>{% endif %}
-      </div>
-    </div>
-  </li>
+  {% include publication-card.html %}
   {% endfor %}
 </ol>
 {% endif %}
 {% endfor %}
+</div>
+{% if include.selected_view and selected_publications.size > 0 %}
+<script>
+  // Selected / All switch. Starts on Selected unless the URL points into the full list (e.g. #preprints).
+  (function () {
+    var toggle = document.querySelector('.publication-view-toggle');
+    if (!toggle) return;
+    var panels = document.querySelectorAll('[data-pub-panel]');
+    var all = document.getElementById('all-publications');
+    function show(view) {
+      panels.forEach(function (panel) { panel.hidden = panel.dataset.pubPanel !== view; });
+      toggle.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.pubView === view)); });
+    }
+    function viewForHash() {
+      var id = decodeURIComponent(location.hash.slice(1));
+      var target = id && document.getElementById(id);
+      return target && all.contains(target) ? 'all' : 'selected';
+    }
+    document.querySelectorAll('[data-pub-view]').forEach(function (control) {
+      control.addEventListener('click', function (event) {
+        event.preventDefault();
+        show(control.dataset.pubView);
+        if (control.classList.contains('publication-view-more')) {
+          document.getElementById('publications').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+    window.addEventListener('hashchange', function () { if (viewForHash() === 'all') show('all'); });
+    toggle.hidden = false;
+    show(viewForHash());
+  })();
+</script>
+{% endif %}
 
 <dialog class="figure-viewer" aria-label="Enlarged figure">
   <button class="figure-viewer-close" type="button" aria-label="Close">&times;</button>

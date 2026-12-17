@@ -2,6 +2,7 @@
 title: "Blockwise Flow Matching: Improving Flow Matching Models For Efficient High-Quality Generation"
 collection: publications
 category: conferences
+selected: true
 topics: ["Generative Models", "Flow Matching"]
 permalink: /publication/blockwise-flow-matching/
 excerpt: "Dogyun Park, Taehoon Lee, **Minseok Joo**, Hyunwoo J. Kim"

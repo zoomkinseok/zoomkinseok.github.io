@@ -41,7 +41,7 @@ redirect_from:
     <h2 id="publications-heading">Publications</h2>
     <a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a>
   </div>
-  {% include publication-list.html %}
+  {% include publication-list.html selected_view=true %}
 </section>
 
 <section id="service" class="service" aria-labelledby="service-heading">

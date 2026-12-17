@@ -2,6 +2,7 @@
 title: "Semantic-Aware Implicit Template Learning via Part Deformation Consistency"
 collection: publications
 category: conferences
+selected: true
 topics: ["3D Vision", "Neural Fields"]
 permalink: /publication/semantic-aware-implicit-template/
 excerpt: "Sihyeon Kim, **Minseok Joo**, Jaewon Lee, Juyeon Ko, Juhan Cha, Hyunwoo J. Kim"
