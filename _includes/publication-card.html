@@ -15,6 +15,12 @@
     <a class="publication-thumbnail" href="{{ publication.thumbnail_video | relative_url }}" data-figure-video="{{ publication.thumbnail_video | relative_url }}" data-figure-poster="{{ publication.thumbnail_poster | relative_url }}" data-figure-title="{{ publication.title | escape }}" data-figure-paper="{{ publication.paperurl }}" aria-label="Enlarge video: {{ publication.title | escape }}">
       <video class="publication-video" muted loop playsinline preload="none" poster="{{ publication.thumbnail_poster | relative_url }}" width="{{ publication.thumbnail_video_width }}" height="{{ publication.thumbnail_video_height }}" aria-label="{{ publication.thumbnail_video_alt | escape }}"><source src="{{ publication.thumbnail_video | relative_url }}" type="video/mp4"></video>
     </a>
+    {% elsif publication.thumbnail == nil %}
+    {% comment %} No figure yet: a plain name tile that links to the paper instead of opening the viewer. {% endcomment %}
+    {% assign short_name = publication.short_name | default: publication.title | split: ':' | first %}
+    <a class="publication-thumbnail publication-thumbnail-placeholder" href="{{ publication.paperurl }}" aria-label="Paper: {{ publication.title | escape }}">
+      <span>{{ short_name | escape }}</span>
+    </a>
     {% else %}
     <a class="publication-thumbnail" href="{{ publication.thumbnail | relative_url }}" data-figure-title="{{ publication.title | escape }}" data-figure-paper="{{ publication.paperurl }}" aria-label="Enlarge figure: {{ publication.title | escape }}">
       <img src="{{ publication.thumbnail | relative_url }}" alt="{{ publication.thumbnail_alt | escape }}" width="{{ publication.thumbnail_width }}" height="{{ publication.thumbnail_height }}" loading="lazy" decoding="async">

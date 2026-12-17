@@ -83,7 +83,7 @@
     var video = viewer.querySelector('.figure-viewer-video');
     var title = viewer.querySelector('.figure-viewer-title');
     var paper = viewer.querySelector('.figure-viewer-paper');
-    document.querySelectorAll('.publication-thumbnail').forEach(function (link) {
+    document.querySelectorAll('.publication-thumbnail:not(.publication-thumbnail-placeholder)').forEach(function (link) {
       link.addEventListener('click', function (event) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
         event.preventDefault();
