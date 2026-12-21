@@ -101,7 +101,8 @@
           image.alt = thumb ? thumb.alt : '';
         }
         title.textContent = link.dataset.figureTitle;
-        paper.href = link.dataset.figurePaper;
+        paper.href = link.dataset.figurePaper || '#';
+        paper.hidden = !link.dataset.figurePaper;
         viewer.showModal();
         if (clip) { video.muted = true; var started = video.play(); if (started && started.catch) started.catch(function () {}); }
       });
