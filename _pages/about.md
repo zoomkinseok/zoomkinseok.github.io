@@ -10,8 +10,8 @@ redirect_from:
 
 <section id="about" class="about" aria-labelledby="about-heading">
   <h2 id="about-heading">About Me</h2>
-  <p>I am an M.S.-Ph.D. Integrated student at Korea University, advised by <a href="https://scholar.google.com/citations?hl=en&amp;user=LfBoJt8AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Prof. Hyunwoo J. Kim</a> in the <a href="https://mlvlab.github.io/#/home">Machine Learning and Vision (MLV) Lab</a>.</p>
-  <p>I'm interested in generative and geometric models for understanding the physical world, with a particular focus on <strong>video world models</strong>, <strong>video generation</strong>, and <strong>3D vision</strong>.</p>
+  <p>I am an integrated M.S.–Ph.D. student at Korea University, advised by <a href="https://scholar.google.com/citations?hl=en&amp;user=LfBoJt8AAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Prof. Hyunwoo J. Kim</a>, and a member of the <a href="https://mlvlab.github.io/#/home">Machine Learning and Vision (MLV) Lab</a> at KAIST. My research focuses on generative and geometric models for understanding and simulating the physical world, with particular interests in <strong>video world models</strong>, <strong>video generation</strong>, and <strong>3D vision</strong>.</p>
+  <p>I am currently exploring how video world models can stay consistent over long horizons by leveraging 3D geometric priors and memory. My broader goal is to develop world models that can understand, simulate, and interact with dynamic physical environments.</p>
   <p class="about-seeking"><strong>I am open to research internship opportunities</strong>, especially in video world models, physical AI, and 3D vision.</p>
   <p>Please feel free to <a href="mailto:{{ site.author.email }}">get in touch</a> about internships, collaborations, or other research opportunities. You can also find my <a href="{{ site.author.cv_url | relative_url }}" target="_blank" rel="noopener" aria-label="CV (PDF, opens in a new tab)">CV</a> here.</p>
 </section>
