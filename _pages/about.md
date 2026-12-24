@@ -2,7 +2,7 @@
 layout: academic
 permalink: /
 title: "About"
-description: "Minseok Joo is an M.S.-Ph.D. Integrated student at Korea University, interested in generative and geometric models for understanding the physical world, with a focus on video world models, video generation, and 3D vision."
+description: "Minseok Joo is an integrated M.S.–Ph.D. student at Korea University and a member of the MLV Lab at KAIST, working on generative and geometric models for understanding and simulating the physical world, with a focus on video world models, video generation, and 3D vision."
 redirect_from:
   - /about/
   - /about.html

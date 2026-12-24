@@ -26,10 +26,10 @@ author:
   avatar           : "minseok-joo.webp"
   name             : "Minseok Joo"
   pronouns         : # example: "she/her"  
-  bio              : "M.S.-Ph.D. Integrated Student"
+  bio              : "M.S.–Ph.D. Integrated Student"
   location         : "Seoul"
   employer         : "Korea University"
-  lab              : "Machine Learning and Vision Lab"
+  lab              : "Machine Learning and Vision Lab, KAIST"
   lab_url          : "https://mlvlab.github.io/#/home"
   uri              : # URL
   email            : "wlgkcjf87@korea.ac.kr"
@@ -39,7 +39,7 @@ author:
   cv_url           : "/files/Minseok_Joo_CV.pdf?v=a9042cf05846"
   academia         : # URL
   arxiv            : # URL - Update with the correct link to your profile
-  googlescholar    : "https://scholar.google.com/citations?hl=ko&user=5_vHkRoAAAAJ"
+  googlescholar    : "https://scholar.google.com/citations?hl=en&user=5_vHkRoAAAAJ"
   inspire-hep      : # URL
   impactstory      : # URL
   orcid            : # Not public
